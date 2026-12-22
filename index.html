@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#24485b">
+<title>Mi Karaoke</title>
+<style>
+:root{--ink:#203746;--blue:#24485b;--cream:#fff8ed;--paper:#fffdf9;--line:#e7dfd3;--accent:#f0d7b4;--green:#dcebdd}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--blue);color:white;text-align:center;padding:24px 16px 20px}
+header .mic{font-size:38px}h1{font-size:30px;margin:2px 0}header p{margin:4px 0 0;font-size:17px}
+main{max-width:760px;margin:auto;padding:18px 16px 40px}
+h2{font-size:24px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+button,.song{font:inherit;cursor:pointer}
+.tile{border:0;border-radius:18px;padding:20px 10px;min-height:112px;font-size:20px;font-weight:750;color:#253b49}
+.tile span{display:block;font-size:30px;margin-bottom:5px}
+.t1{background:#f4e5ce}.t2{background:#f5dce0}.t3{background:#dcebdd}.t4{background:#dfe7f4}
+.search{width:100%;padding:16px;border:2px solid var(--line);border-radius:14px;font-size:19px;margin:15px 0 8px;background:white}
+.list{display:grid;gap:9px;margin-top:12px}
+.song{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:white;border:1px solid var(--line);border-radius:15px;padding:13px}
+.song .note{font-size:26px}.song .info{flex:1;min-width:0}.song strong{display:block;font-size:18px}.song small{font-size:14px;color:#62717a}
+.fav{border:0;background:transparent;font-size:27px;padding:5px;color:#a94e58}
+.back,.primary,.secondary{border:0;border-radius:14px;padding:15px 18px;font-size:18px;font-weight:750}
+.back{background:#e8e1d7;color:var(--ink);margin-bottom:14px}.primary{background:var(--blue);color:white;width:100%;margin-top:12px}.secondary{background:#e8e1d7;color:var(--ink);width:100%;margin-top:9px}
+.hidden{display:none!important}.hint{background:#fff1d9;border-radius:14px;padding:13px;font-size:15px;line-height:1.45;margin:12px 0}
+#player{background:#172d39;color:white;border-radius:20px;padding:18px;text-align:center}
+#trackTitle{font-size:24px;margin:6px 0}
+#lyricLine{font-size:28px;line-height:1.3;min-height:130px;display:flex;align-items:center;justify-content:center;padding:12px}
+audio{width:100%;margin:12px 0}
+label.upload{display:block;background:#e8e1d7;border-radius:13px;padding:13px;margin-top:9px;font-weight:700}
+input[type=file]{display:block;width:100%;margin-top:8px;font-size:15px}
+footer{text-align:center;color:#6b777d;font-size:13px;padding:15px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}}
+.video-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 14px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.video-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.player-note {
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 8px 0 0;
+}
+</style>
+</head>
+<body>
+<header><div class="mic">🎤</div><h1>MI KARAOKE</h1><p>¡Hoy toca cantar!</p></header>
+<main>
+<section id="home">
+<h2>¿Qué os apetece cantar?</h2>
+<div class="grid">
+<button class="tile t1" onclick="showCategory('Todas')"><span>🎶</span>Todas las canciones</button>
+<button class="tile t2" onclick="showCategory('Favoritas')"><span>❤️</span>Favoritas</button>
+<button class="tile t3" onclick="showCategory('Fiesta')"><span>💃</span>Canciones de fiesta</button>
+<button class="tile t4" onclick="showCategory('Románticas')"><span>🌹</span>Románticas</button>
+</div>
+<input id="search" class="search" placeholder="🔎 Buscar canción o artista" oninput="renderSongs()">
+<div id="songList" class="list"></div>
+</section>
+<section id="category" class="hidden">
+<button class="back" onclick="goHome()">← Volver al inicio</button>
+<h2 id="categoryTitle"></h2><div id="categoryList" class="list"></div>
+</section>
+<section id="karaoke" class="hidden">
+<button class="back" onclick="goHome()">← Volver a canciones</button>
+
+<div id="player">
+<div style="font-size:32px">🎤</div>
+<div id="trackTitle">Elige una canción</div>
+<div id="lyricLine">¡Preparados para cantar!</div>
+
+<div class="video-wrap" id="youtubeFrame"></div>
+
+<p class="player-note">
+Si el vídeo no se reproduce, prueba otra versión de la canción.
+</p>
+</div>
+
+<button class="primary" onclick="goHome()">Elegir otra canción</button>
+</section>
+</main>
+<footer>Un karaoke sencillo, sin anuncios integrados.</footer>
+<script>
+const songs = [
+["Resistiré","Dúo Dinámico","Fiesta"],["Mi gran noche","Raphael","Fiesta"],["Un beso y una flor","Nino Bravo","Románticas"],["Libre","Nino Bravo","Fiesta"],["Mediterráneo","Joan Manuel Serrat","Románticas"],
+["La vida es un carnaval","Celia Cruz","Fiesta"],["Como una ola","Rocío Jurado","Románticas"],["Se nos rompió el amor","Rocío Jurado","Románticas"],["Marinero de luces","Isabel Pantoja","Románticas"],["El porompompero","Manolo Escobar","Fiesta"],
+["Y viva España","Manolo Escobar","Fiesta"],["Pena, penita, pena","Lola Flores","Fiesta"],["La bien pagá","Miguel de Molina","Románticas"],["Soy minero","Antonio Molina","Fiesta"],["Tómbola","Marisol","Fiesta"],
+["Eres tú","Mocedades","Románticas"],["Amor de hombre","Mocedades","Románticas"],["Chiquitita","ABBA","Románticas"],["Dancing Queen","ABBA","Fiesta"],["La puerta de Alcalá","Víctor Manuel y Ana Belén","Románticas"],
+["Solo pienso en ti","Víctor Manuel","Románticas"],["Un ramito de violetas","Cecilia","Románticas"],["Cuéntame"," Fórmula V","Fiesta"],["Eva María","Fórmula V","Fiesta"],["Black Is Black","Los Bravos","Fiesta"],
+["又 La Bamba","Ritchie Valens","Fiesta"],["Bamboleo","Gipsy Kings","Fiesta"],["Volare","Gipsy Kings","Fiesta"],["Sarandonga","Lolita","Fiesta"],["Bailando","Alaska y los Pegamoides","Fiesta"],
+["A quién le importa","Alaska y Dinarama","Fiesta"],["Déjame","Los Secretos","Románticas"],["Pero a tu lado","Los Secretos","Románticas"],["Vivir así es morir de amor","Camilo Sesto","Románticas"],["Algo de mí","Camilo Sesto","Románticas"],
+["¿Y cómo es él?","José Luis Perales","Románticas"],["Un velero llamado libertad","José Luis Perales","Románticas"],["La chica de ayer","Nacha Pop","Fiesta"],["No dudaría","Antonio Flores","Románticas"],["Color esperanza","Diego Torres","Fiesta"]
+].map((s,i)=>({id:i,title:s[0].replace("又 ",""),artist:s[1].trim(),category:s[2]}));
+let favorites=JSON.parse(localStorage.getItem('mk-favs')||'[]'), current=null, lrc=[];
+const $=id=>document.getElementById(id);
+function songHTML(s){return `<div class="song"><span class="note">🎵</span><div class="info" onclick="playSong(${s.id})"><strong>${s.title}</strong><small>${s.artist}</small></div><button class="fav" aria-label="Marcar favorita" onclick="toggleFav(${s.id})">${favorites.includes(s.id)?'♥':'♡'}</button></div>`}
+function renderSongs(){let q=$('search').value.toLocaleLowerCase('es');$('songList').innerHTML=songs.filter(s=>(s.title+' '+s.artist).toLocaleLowerCase('es').includes(q)).map(songHTML).join('')||'<p>No encontramos esa canción.</p>'}
+function showCategory(c){$('home').classList.add('hidden');$('category').classList.remove('hidden');$('categoryTitle').textContent=c==='Favoritas'?'Vuestras canciones favoritas':c==='Todas'?'Todas las canciones':'Canciones '+c.toLowerCase();let arr=songs.filter(s=>c==='Todas'||(c==='Favoritas'?favorites.includes(s.id):s.category===c));$('categoryList').innerHTML=arr.map(songHTML).join('')||'<p>Aún no hay canciones favoritas. Marcad alguna con el corazón.</p>'}
+function goHome(){ $('home').classList.remove('hidden');$('category').classList.add('hidden');$('karaoke').classList.add('hidden');renderSongs(); }
+function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem('mk-favs',JSON.stringify(favorites));renderSongs();if(!$('category').classList.contains('hidden')){let t=$('categoryTitle').textContent;showCategory(t.includes('favoritas')?'Favoritas':t==='Todas las canciones'?'Todas':t.replace('Canciones ','').replace(/^./,x=>x.toUpperCase()))}}
+const youtubeVideos = {
+  4: "qp760OP8Xeo"
+};
+
+function playSong(id){
+  current = songs.find(s => s.id === id);
+  $('home').classList.add('hidden');
+  $('category').classList.add('hidden');
+  $('karaoke').classList.remove('hidden');
+
+  $('trackTitle').textContent = current.title + ' — ' + current.artist;
+  $('lyricLine').textContent = '¡Preparados para cantar!';
+
+  const videoId = youtubeVideos[id];
+
+  $('youtubeFrame').innerHTML = videoId
+    ? `<iframe src="https://www.youtube-nocookie.com/embed/${videoId}?playsinline=1&rel=0" title="Karaoke ${current.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`
+    : '<p class="player-note">Todavía no hay vídeo para esta canción.</p>';
+}
+
+renderSongs();
+</script>
+</body></html>
