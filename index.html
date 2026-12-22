@@ -114,7 +114,10 @@ function showCategory(c){$('home').classList.add('hidden');$('category').classLi
 function goHome(){ $('home').classList.remove('hidden');$('category').classList.add('hidden');$('karaoke').classList.add('hidden');renderSongs(); }
 function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem('mk-favs',JSON.stringify(favorites));renderSongs();if(!$('category').classList.contains('hidden')){let t=$('categoryTitle').textContent;showCategory(t.includes('favoritas')?'Favoritas':t==='Todas las canciones'?'Todas':t.replace('Canciones ','').replace(/^./,x=>x.toUpperCase()))}}
 const youtubeVideos = {
-  4: "qp760OP8Xeo"
+  0: "K1rKj6XMt4Q",
+  1: "sIH-BX56mcY",
+  2: "MUAjTGceHAM",
+  4: "dMyHzRjXRek"
 };
 
 function playSong(id){
