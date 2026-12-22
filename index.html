@@ -104,7 +104,9 @@ const songs = [
 ["Solo pienso en ti","Víctor Manuel","Románticas"],["Un ramito de violetas","Cecilia","Románticas"],["Cuéntame"," Fórmula V","Fiesta"],["Eva María","Fórmula V","Fiesta"],["Black Is Black","Los Bravos","Fiesta"],
 ["又 La Bamba","Ritchie Valens","Fiesta"],["Bamboleo","Gipsy Kings","Fiesta"],["Volare","Gipsy Kings","Fiesta"],["Sarandonga","Lolita","Fiesta"],["Bailando","Alaska y los Pegamoides","Fiesta"],
 ["A quién le importa","Alaska y Dinarama","Fiesta"],["Déjame","Los Secretos","Románticas"],["Pero a tu lado","Los Secretos","Románticas"],["Vivir así es morir de amor","Camilo Sesto","Románticas"],["Algo de mí","Camilo Sesto","Románticas"],
-["¿Y cómo es él?","José Luis Perales","Románticas"],["Un velero llamado libertad","José Luis Perales","Románticas"],["La chica de ayer","Nacha Pop","Fiesta"],["No dudaría","Antonio Flores","Románticas"],["Color esperanza","Diego Torres","Fiesta"]
+["¿Y cómo es él?","José Luis Perales","Románticas"],["Un velero llamado libertad","José Luis Perales","Románticas"],["La chica de ayer","Nacha Pop","Fiesta"],["No dudaría","Antonio Flores","Románticas"],["Color esperanza","Diego Torres","Fiesta"],
+["Nessun dorma","Giacomo Puccini","Románticas"],
+["'O sole mio","Eduardo di Capua","Románticas"]
 ].map((s,i)=>({id:i,title:s[0].replace("又 ",""),artist:s[1].trim(),category:s[2]}));
 let favorites=JSON.parse(localStorage.getItem('mk-favs')||'[]'), current=null, lrc=[];
 const $=id=>document.getElementById(id);
@@ -114,10 +116,12 @@ function showCategory(c){$('home').classList.add('hidden');$('category').classLi
 function goHome(){ $('home').classList.remove('hidden');$('category').classList.add('hidden');$('karaoke').classList.add('hidden');renderSongs(); }
 function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem('mk-favs',JSON.stringify(favorites));renderSongs();if(!$('category').classList.contains('hidden')){let t=$('categoryTitle').textContent;showCategory(t.includes('favoritas')?'Favoritas':t==='Todas las canciones'?'Todas':t.replace('Canciones ','').replace(/^./,x=>x.toUpperCase()))}}
 const youtubeVideos = {
-  0: "K1rKj6XMt4Q",
+  0: "w_fNa783Smo",
   1: "sIH-BX56mcY",
   2: "MUAjTGceHAM",
-  4: "dMyHzRjXRek"
+  4: "dMyHzRjXRek",
+  40: "iAOtCYQ_vgY",
+  41: "3cDvf5SFntg"
 };
 
 function playSong(id){
