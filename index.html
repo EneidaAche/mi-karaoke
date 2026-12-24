@@ -97,16 +97,20 @@ Si el vídeo no se reproduce, prueba otra versión de la canción.
 <footer>Un karaoke sencillo, sin anuncios integrados.</footer>
 <script>
 const songs = [
-["Resistiré","Dúo Dinámico","Fiesta"],["Mi gran noche","Raphael","Fiesta"],["Un beso y una flor","Nino Bravo","Románticas"],["Libre","Nino Bravo","Fiesta"],["Mediterráneo","Joan Manuel Serrat","Románticas"],
-["La vida es un carnaval","Celia Cruz","Fiesta"],["Como una ola","Rocío Jurado","Románticas"],["Se nos rompió el amor","Rocío Jurado","Románticas"],["Marinero de luces","Isabel Pantoja","Románticas"],["El porompompero","Manolo Escobar","Fiesta"],
-["Y viva España","Manolo Escobar","Fiesta"],["Pena, penita, pena","Lola Flores","Fiesta"],["La bien pagá","Miguel de Molina","Románticas"],["Soy minero","Antonio Molina","Fiesta"],["Tómbola","Marisol","Fiesta"],
-["Eres tú","Mocedades","Románticas"],["Amor de hombre","Mocedades","Románticas"],["Chiquitita","ABBA","Románticas"],["Dancing Queen","ABBA","Fiesta"],["La puerta de Alcalá","Víctor Manuel y Ana Belén","Románticas"],
-["Solo pienso en ti","Víctor Manuel","Románticas"],["Un ramito de violetas","Cecilia","Románticas"],["Cuéntame"," Fórmula V","Fiesta"],["Eva María","Fórmula V","Fiesta"],["Black Is Black","Los Bravos","Fiesta"],
-["又 La Bamba","Ritchie Valens","Fiesta"],["Bamboleo","Gipsy Kings","Fiesta"],["Volare","Gipsy Kings","Fiesta"],["Sarandonga","Lolita","Fiesta"],["Bailando","Alaska y los Pegamoides","Fiesta"],
-["A quién le importa","Alaska y Dinarama","Fiesta"],["Déjame","Los Secretos","Románticas"],["Pero a tu lado","Los Secretos","Románticas"],["Vivir así es morir de amor","Camilo Sesto","Románticas"],["Algo de mí","Camilo Sesto","Románticas"],
-["¿Y cómo es él?","José Luis Perales","Románticas"],["Un velero llamado libertad","José Luis Perales","Románticas"],["La chica de ayer","Nacha Pop","Fiesta"],["No dudaría","Antonio Flores","Románticas"],["Color esperanza","Diego Torres","Fiesta"],
-["Nessun dorma","Giacomo Puccini","Románticas"],
-["'O sole mio","Eduardo di Capua","Románticas"]
+{id:1, title:"Mi gran noche", artist:"Raphael", category:"Fiesta"},
+  {id:2, title:"Un beso y una flor", artist:"Nino Bravo", category:"Románticas"},
+  {id:3, title:"Libre", artist:"Nino Bravo", category:"Fiesta"},
+  {id:4, title:"Mediterráneo", artist:"Joan Manuel Serrat", category:"Románticas"},
+  {id:5, title:"La vida es un carnaval", artist:"Celia Cruz", category:"Fiesta"},
+  {id:6, title:"Como una ola", artist:"Rocío Jurado", category:"Románticas"},
+  {id:7, title:"Se nos rompió el amor", artist:"Rocío Jurado", category:"Románticas"},
+  {id:8, title:"El porompompero", artist:"Manolo Escobar", category:"Fiesta"},
+  {id:9, title:"Ay pena, penita, pena", artist:"Lola Flores", category:"Fiesta"},
+  {id:10, title:"Soy minero", artist:"Antonio Molina", category:"Fiesta"},
+  {id:11, title:"Black Is Black", artist:"Los Bravos", category:"Fiesta"},
+  {id:12, title:"La Bamba", artist:"Los Lobos", category:"Fiesta"},
+  {id:13, title:"Bamboleo", artist:"Gipsy Kings", category:"Fiesta"},
+  {id:14, title:"Y nos dieron las diez", artist:"Joaquín Sabina", category:"Fiesta"}
 ].map((s,i)=>({id:i,title:s[0].replace("又 ",""),artist:s[1].trim(),category:s[2]}));
 let favorites=JSON.parse(localStorage.getItem('mk-favs')||'[]'), current=null, lrc=[];
 const $=id=>document.getElementById(id);
@@ -116,12 +120,20 @@ function showCategory(c){$('home').classList.add('hidden');$('category').classLi
 function goHome(){ $('home').classList.remove('hidden');$('category').classList.add('hidden');$('karaoke').classList.add('hidden');renderSongs(); }
 function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem('mk-favs',JSON.stringify(favorites));renderSongs();if(!$('category').classList.contains('hidden')){let t=$('categoryTitle').textContent;showCategory(t.includes('favoritas')?'Favoritas':t==='Todas las canciones'?'Todas':t.replace('Canciones ','').replace(/^./,x=>x.toUpperCase()))}}
 const youtubeVideos = {
-  0: "w_fNa783Smo",
-  1: "sIH-BX56mcY",
+ 1: "sIH-BX56mcY",
   2: "MUAjTGceHAM",
+  3: "LeQPAPC86gs",
   4: "dMyHzRjXRek",
-  40: "iAOtCYQ_vgY",
-  41: "3cDvf5SFntg"
+  5: "AJL7Jb0HoGE",
+  6: "8zxIUZeZu_I",
+  7: "YvRdy0wckcs",
+  8: "fcWW4D4eeB4",
+  9: "Dt1iQVG7Ftc",
+  10: "t-fqlDIGn00",
+  11: "XFP5lGGXvyw",
+  12: "MNG7aDxc9Nw",
+  13: "-ptxgviK9jA",
+  14: "3ONdufafovg"
 };
 
 function playSong(id){
