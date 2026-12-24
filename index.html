@@ -111,7 +111,7 @@ const songs = [
   {id:12, title:"La Bamba", artist:"Los Lobos", category:"Fiesta"},
   {id:13, title:"Bamboleo", artist:"Gipsy Kings", category:"Fiesta"},
   {id:14, title:"Y nos dieron las diez", artist:"Joaquín Sabina", category:"Fiesta"}
-].map((s,i)=>({id:i,title:s[0].replace("又 ",""),artist:s[1].trim(),category:s[2]}));
+];
 let favorites=JSON.parse(localStorage.getItem('mk-favs')||'[]'), current=null, lrc=[];
 const $=id=>document.getElementById(id);
 function songHTML(s){return `<div class="song"><span class="note">🎵</span><div class="info" onclick="playSong(${s.id})"><strong>${s.title}</strong><small>${s.artist}</small></div><button class="fav" aria-label="Marcar favorita" onclick="toggleFav(${s.id})">${favorites.includes(s.id)?'♥':'♡'}</button></div>`}
